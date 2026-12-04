@@ -1,0 +1,7 @@
+{
+  "task_id": "v2a_001_ui_demo",
+  "task_type": "V2A",
+  "track": "A",
+  "target_duration_sec": 20.0,
+  "agent_timeout_sec": 900.0
+}

@@ -1,0 +1,17 @@
+task_id: t2av_001_algo
+items:
+- id: algo_correctness
+  dimension: narration
+  criterion: Animation and voice-over accurately illustrate sorting the array [7,
+    2, 5, 1, 6] into [1, 2, 5, 6, 7].
+  weight: 1.0
+- id: typography_layout
+  dimension: aesthetics
+  criterion: Array bars, value labels, and title caption are crisp, high-contrast,
+    and overlap-free.
+  weight: 1.0
+- id: audio_cohesion
+  dimension: atmosphere
+  criterion: Voice-over, swap sound effects, and ducked background music feel cohesive
+    and uncluttered.
+  weight: 1.0

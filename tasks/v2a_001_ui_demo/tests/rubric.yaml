@@ -1,0 +1,16 @@
+task_id: v2a_001_ui_demo
+items:
+- id: vo_relevance
+  dimension: narration
+  criterion: Voice-over narration accurately describes the latency dashboard improvements
+    shown on screen.
+  weight: 1.0
+- id: sfx_timbre_fit
+  dimension: audio_style
+  criterion: Synthesized UI SFX timbres feel clean, responsive, and stylistically
+    matched to a modern dashboard.
+  weight: 1.0
+- id: mix_atmosphere
+  dimension: atmosphere
+  criterion: Overall VO + SFX + BGM mix sounds balanced, intelligible, and professional.
+  weight: 1.0

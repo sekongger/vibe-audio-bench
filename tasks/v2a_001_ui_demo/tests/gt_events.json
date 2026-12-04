@@ -1,0 +1,92 @@
+{
+  "task_id": "v2a_001_ui_demo",
+  "task_type": "V2A",
+  "track": "A",
+  "duration_sec": 20.0,
+  "required_stems": [
+    "vo",
+    "sfx",
+    "bgm"
+  ],
+  "target_lufs": -14.0,
+  "lufs_tolerance": 2.0,
+  "visual_events": [
+    {
+      "event_id": "ev_01",
+      "timestamp_ms": 1400.0,
+      "type": "ui_click",
+      "description": "User clicks 'Enable Cache' button on top control bar",
+      "tolerance_ms": 50.0
+    },
+    {
+      "event_id": "ev_02",
+      "timestamp_ms": 5200.0,
+      "type": "modal_pop",
+      "description": "Configuration modal pops open with cyan highlight",
+      "tolerance_ms": 50.0
+    },
+    {
+      "event_id": "ev_03",
+      "timestamp_ms": 10233.333,
+      "type": "counter_jump",
+      "description": "P95 latency readout drops from 184 ms to 128 ms (-30%)",
+      "tolerance_ms": 50.0
+    },
+    {
+      "event_id": "ev_04",
+      "timestamp_ms": 12566.667,
+      "type": "alert_ping",
+      "description": "First burst alert badge pulses (double-tap #1)",
+      "tolerance_ms": 50.0
+    },
+    {
+      "event_id": "ev_05",
+      "timestamp_ms": 15333.333,
+      "type": "alert_ping",
+      "description": "Second burst alert badge confirms sync (double-tap #2)",
+      "tolerance_ms": 50.0
+    },
+    {
+      "event_id": "ev_06",
+      "timestamp_ms": 17866.667,
+      "type": "panel_switch",
+      "description": "Throughput telemetry panel switches to live bar graph",
+      "tolerance_ms": 50.0
+    },
+    {
+      "event_id": "ev_07",
+      "timestamp_ms": 18200.0,
+      "type": "success_badge",
+      "description": "Deployment verified banner locks green",
+      "tolerance_ms": 50.0
+    }
+  ],
+  "narration_segments": [
+    {
+      "seg_id": "seg_01",
+      "start_ms": 1000.0,
+      "end_ms": 7000.0,
+      "required_keywords": [
+        "cache",
+        "latency"
+      ],
+      "visual_anchor_ms": 1400.0,
+      "reference_text": null
+    },
+    {
+      "seg_id": "seg_02",
+      "start_ms": 7000.0,
+      "end_ms": 14000.0,
+      "required_keywords": [
+        "thirty",
+        "percent"
+      ],
+      "visual_anchor_ms": 10233.333,
+      "reference_text": null
+    }
+  ],
+  "audio_beats_ms": [],
+  "task_description": "Tech UI latency dashboard walkthrough with crisp clicks, voice-over, and ducked electronic BGM",
+  "sfx_description": "Crisp UI button clicks, modal pop chimes, and alert pings",
+  "bgm_description": "Subtle modern ambient electronic background music ducked under speech"
+}

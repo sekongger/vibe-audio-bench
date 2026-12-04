@@ -1,0 +1,7 @@
+task_id: a2v_001_speech_math
+task_type: A2V
+track: A
+duration_sec: 20.0
+timeout_sec: 900.0
+required_stems:
+- bgm

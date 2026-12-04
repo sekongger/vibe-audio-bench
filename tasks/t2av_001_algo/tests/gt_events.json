@@ -1,0 +1,97 @@
+{
+  "task_id": "t2av_001_algo",
+  "task_type": "T2AV",
+  "track": "A",
+  "duration_sec": 20.0,
+  "required_stems": [
+    "vo",
+    "sfx",
+    "bgm"
+  ],
+  "target_lufs": -14.0,
+  "lufs_tolerance": 2.0,
+  "visual_events": [
+    {
+      "event_id": "ev_01",
+      "timestamp_ms": 2000.0,
+      "type": "algo_step",
+      "description": "Initial unsorted array [7, 2, 5, 1, 6] highlights pivot pair (7, 2)",
+      "tolerance_ms": 50.0
+    },
+    {
+      "event_id": "ev_02",
+      "timestamp_ms": 4200.0,
+      "type": "algo_swap",
+      "description": "Swap 7 and 2 with crisp metallic swap click",
+      "tolerance_ms": 50.0
+    },
+    {
+      "event_id": "ev_03",
+      "timestamp_ms": 7100.0,
+      "type": "algo_swap",
+      "description": "Swap 7 and 5 during first pass",
+      "tolerance_ms": 50.0
+    },
+    {
+      "event_id": "ev_04",
+      "timestamp_ms": 7460.0,
+      "type": "algo_swap",
+      "description": "Rapid follow-up swap 7 and 1 (360ms double-tap)",
+      "tolerance_ms": 50.0
+    },
+    {
+      "event_id": "ev_05",
+      "timestamp_ms": 11200.0,
+      "type": "algo_swap",
+      "description": "Swap 5 and 1 after narrative pause",
+      "tolerance_ms": 50.0
+    },
+    {
+      "event_id": "ev_06",
+      "timestamp_ms": 15600.0,
+      "type": "algo_done",
+      "description": "Sorted array [1, 2, 5, 6, 7] locks green with completion chime",
+      "tolerance_ms": 50.0
+    }
+  ],
+  "narration_segments": [
+    {
+      "seg_id": "seg_01",
+      "start_ms": 1000.0,
+      "end_ms": 7000.0,
+      "required_keywords": [
+        "bubble",
+        "sort",
+        "adjacent"
+      ],
+      "visual_anchor_ms": 2000.0,
+      "reference_text": null
+    },
+    {
+      "seg_id": "seg_02",
+      "start_ms": 7000.0,
+      "end_ms": 13500.0,
+      "required_keywords": [
+        "double",
+        "swap"
+      ],
+      "visual_anchor_ms": 7460.0,
+      "reference_text": null
+    },
+    {
+      "seg_id": "seg_03",
+      "start_ms": 13500.0,
+      "end_ms": 19000.0,
+      "required_keywords": [
+        "ascending",
+        "order"
+      ],
+      "visual_anchor_ms": 15600.0,
+      "reference_text": null
+    }
+  ],
+  "audio_beats_ms": [],
+  "task_description": "20-second Bubble Sort visual explainer with synchronized swap SFX, Qwen3-TTS VO, and ducked BGM",
+  "sfx_description": "Crisp pitched comparison clicks, rapid double-tap swap ticks, and major triad completion chime",
+  "bgm_description": "Clean subtle synth background pad ducked under explanatory voice-over"
+}

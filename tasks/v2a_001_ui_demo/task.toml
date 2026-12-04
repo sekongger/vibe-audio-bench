@@ -1,0 +1,49 @@
+schema_version = "1.3"
+
+artifacts = ["/workspace/output"]
+
+[task]
+name = "av-code-bench/v2a_001_ui_demo"
+description = "V2A Track A audio-visual synchronization task (20.0s)."
+authors = [{ name = "AV-CodeBench" }]
+keywords = ["audio-visual", "synchronization", "v2a", "track-a"]
+
+[metadata]
+task_id = "v2a_001_ui_demo"
+task_type = "V2A"
+track = "A"
+duration_sec = 20.0
+difficulty = "medium"
+category = "av-sync"
+tags = ["V2A", "Track-A"]
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+gpus = 1
+mcp_servers = []
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+gpus = 0
+mcp_servers = []
+
+[verifier.env]
+
+[environment.env]
+
+[solution.env]

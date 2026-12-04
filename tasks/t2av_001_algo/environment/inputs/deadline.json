@@ -1,0 +1,7 @@
+{
+  "task_id": "t2av_001_algo",
+  "task_type": "T2AV",
+  "track": "A",
+  "target_duration_sec": 20.0,
+  "agent_timeout_sec": 900.0
+}

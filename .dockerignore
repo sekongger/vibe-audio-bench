@@ -1,0 +1,14 @@
+.venv/
+.git/
+harbor/
+jobs/
+trials/
+tasks/
+cache/models/qwen3-tts/
+cache/assets/
+*.pdf
+*.docx
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/

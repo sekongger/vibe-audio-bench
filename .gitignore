@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+# Third-party Harbor framework checkout (clone upstream, see README.md)
+harbor/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+cache/
+jobs/
+trials/
+dist/
+build/
+*.log
+.DS_Store

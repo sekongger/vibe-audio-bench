@@ -1,0 +1,66 @@
+# AV-CodeBench Separate Verifier Base Image (av-code-bench-verifier:latest)
+# Runs isolated from the Agent container; evaluates /workspace/output via L1/L2/L3.
+
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    NVIDIA_VISIBLE_DEVICES=all \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/opt/av_code_bench \
+    FASTER_WHISPER_MODEL_DIR=/opt/models/faster-whisper/base.en
+
+ARG APT_MIRROR=""
+ARG PIP_INDEX_URL=""
+
+RUN if [ -n "$APT_MIRROR" ] && [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then \
+        sed -i "s|http://archive.ubuntu.com/ubuntu|${APT_MIRROR}|g; s|http://security.ubuntu.com/ubuntu|${APT_MIRROR}|g" /etc/apt/sources.list.d/ubuntu.sources; \
+    fi \
+    && apt-get update && apt-get install -y --no-install-recommends \
+    bash \
+    ca-certificates \
+    curl \
+    git \
+    tar \
+    ffmpeg \
+    libsndfile1 \
+    libgl1 \
+    libglib2.0-0 \
+    python3 \
+    python3-dev \
+    python3-venv \
+    python3-pip \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m venv /opt/venv
+ENV PATH="/opt/venv/bin:${PATH}"
+
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel \
+    && pip install --no-cache-dir \
+        "pydantic>=2.10.0" \
+        "pyyaml>=6.0.2" \
+        "toml>=0.10.2" \
+        "numpy>=1.26.0,<2.3.0" \
+        "scipy>=1.13.0" \
+        "soundfile>=0.12.1" \
+        "librosa>=0.10.2" \
+        "pyloudnorm>=0.1.1" \
+        "pydub>=0.25.1" \
+        "opencv-python-headless>=4.10.0" \
+        "scenedetect>=0.6.4" \
+        "faster-whisper>=1.1.0" \
+        "jiwer>=3.0.4" \
+        "litellm>=1.70.0" \
+        "pytest>=8.4.0" \
+        "pillow>=10.4.0"
+
+# Pre-cached local faster-whisper weights (small ~145MB for base.en) for zero-mount offline L2 ASR
+RUN mkdir -p /opt/models/faster-whisper /opt/av_code_bench /logs/verifier /workspace/output
+COPY cache/models/faster-whisper/ /opt/models/faster-whisper/
+
+# Keep evaluators as final layer so rebuilding after evaluator edits takes <1s
+COPY evaluators/ /opt/av_code_bench/evaluators/
+
+WORKDIR /opt/av_code_bench

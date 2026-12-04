@@ -1,0 +1,9 @@
+task_id: t2av_001_algo
+task_type: T2AV
+track: A
+duration_sec: 20.0
+timeout_sec: 900.0
+required_stems:
+- vo
+- sfx
+- bgm

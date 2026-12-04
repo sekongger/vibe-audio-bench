@@ -1,0 +1,37 @@
+{
+  "task_id": "a2v_001_speech_math",
+  "task_type": "A2V",
+  "track": "A",
+  "duration_sec": 20.0,
+  "required_stems": [
+    "bgm"
+  ],
+  "target_lufs": -14.0,
+  "lufs_tolerance": 2.0,
+  "visual_events": [],
+  "narration_segments": [
+    {
+      "seg_id": "seg_intro",
+      "start_ms": 0.0,
+      "end_ms": 20000.0,
+      "required_keywords": [],
+      "visual_anchor_ms": null,
+      "reference_text": null
+    }
+  ],
+  "audio_beats_ms": [
+    1400.0,
+    3166.667,
+    5166.667,
+    6933.333,
+    9200.0,
+    12633.333,
+    13000.0,
+    14366.667,
+    16500.0,
+    18200.0
+  ],
+  "task_description": "Audio-driven kinetic Fourier geometry visualization synced to variable-tempo drops",
+  "sfx_description": null,
+  "bgm_description": "Variable-tempo rhythmic electronic pulse with drops and double-tap hits"
+}

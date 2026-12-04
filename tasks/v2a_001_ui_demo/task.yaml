@@ -1,0 +1,9 @@
+task_id: v2a_001_ui_demo
+task_type: V2A
+track: A
+duration_sec: 20.0
+timeout_sec: 900.0
+required_stems:
+- vo
+- sfx
+- bgm

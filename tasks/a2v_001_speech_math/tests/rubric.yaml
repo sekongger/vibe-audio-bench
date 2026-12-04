@@ -1,0 +1,12 @@
+task_id: a2v_001_speech_math
+items:
+- id: visual_reactivity
+  dimension: aesthetics
+  criterion: Generated animation clearly reacts visually with high contrast geometric
+    transitions and clean typography.
+  weight: 1.0
+- id: layout_clarity
+  dimension: layout
+  criterion: Labels, formulas, and visual elements remain unobstructed with no text
+    overlap or clipping.
+  weight: 1.0
